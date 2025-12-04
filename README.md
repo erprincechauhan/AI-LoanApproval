@@ -1,84 +1,130 @@
-# 🏦 Loan AI Assistant (Flask + Firebase)
+# 🏦 Loan AI Assistant
+### Multi-Agent • Flask • Firebase • Gemini
 
-An AI-powered loan assistance system built using **Flask**, **Firebase**, **Google Gemini**, and **LangChain**.  
-This project enables:
+An intelligent **multi-agent loan assistance system** built using **Flask**, **Firebase**, **Google Gemini**, and **LangChain**.
 
-- 🔹 Smart loan eligibility checking  
-- 🔹 Customer data verification (Firebase + Dummy Fallback)  
-- 🔹 Automated underwriting  
-- 🔹 PDF sanction letter generation  
-- 🔹 Admin panel for adding customer records  
-- 🔹 Chat interface with guided loan flow  
-- 🔹 Realtime chat history saved in Firebase  
+Your system simulates **4 internal AI agents**:
 
----
-
-## 🚀 Features
-
-### 👤 Customer Management (Admin Panel)
-- Add new customers using a clean web form.
-- Automatically stores customer data in **Firebase Realtime Database**.
-- Each customer contains:
-  - KYC details  
-  - Salary  
-  - Credit Score  
-  - Current Loan  
-  - Pre-approved Loan Limit  
-
-### 🤖 AI Chat Assistant
-The assistant follows the loan flow:
-
-1. Welcome → Ask for Customer ID  
-2. Verify customer (Firebase → Dummy fallback)  
-3. Ask for Loan Amount  
-4. Perform Underwriting  
-5. Approve or Reject loan  
-6. Auto-generate **PDF sanction letter**  
-
-### 📂 Past Chat History
-- Every conversation is stored in Firebase  
-- Future version includes Chat History UI  
+- 🟧 **orchestrator Agent** – Talks to users & routes tasks  
+- 🟦 **Verification Agent** – Verifies customer identity  
+- 🟩 **Underwriting Agent** – EMI calculation & approval  
+- 🟪 **Documentation Agent** – Generates sanction letters  
 
 ---
 
-## 🧱 Tech Stack
+# 🚀 Features
+
+## 🤖 Multi-Agent AI System
+- Supervisor controls the flow  
+- Detects customer IDs (`custXXXX`) automatically  
+- Detects loan amounts automatically 
+- Friendly conversational responses for general questions
+
+---
+
+## 👤 Customer Management (Admin Panel)
+- Add & manage customers easily  
+- Stores records in **Firebase Realtime Database**  
+- Automatically saves:
+- Name  
+- Email  
+- Phone  
+- PAN  
+- Salary  
+- Credit Score  
+- Pre-approved Limit  
+- Current Loan Status  
+- Dummy fallback customers included
+
+---
+
+## 💬 Chat History (Firebase)
+
+Messages stored at:
+```bash
+/sessions/<session_id>/messages
+```
+Session metadata stored at:
+```bash
+/sessions/<session_id>/meta
+```
+
+---
+
+## 📄 Automated Sanction Letters
+
+The system auto-generates PDF sanction letters:
+
+- Customer details  
+- Loan amount, EMI, Tenure  
+- Interest rate  
+- Validity period  
+- Conditions  
+- Processing fee  
+- Sends email via **Gmail SMTP**  
+
+Powered by **XHTML2PDF** & **ReportLab**.
+
+---
+
+# 🧱 Tech Stack
 
 | Component | Technology |
 |----------|------------|
 | Backend | Flask |
+| Multi-Agent Logic | Simulated Supervisor + 3 Worker Agents |
+| AI Model | Google Gemini (LangChain) |
 | Database | Firebase Realtime DB |
-| AI Model | Google Gemini (via LangChain) |
-| PDF Tool | FPDF |
-| Frontend | HTML, CSS, JavaScript |
-| Deployment | Local / Render / Railway (optional) |
+| PDF Engine | XHTML2PDF / ReportLab |
+| Email Sender | Gmail SMTP |
+| Frontend | HTML, CSS, JS |
+| Deployment | Render |
 
 ---
 
-## 🔧 Setup Instructions
+# 🔗 Live Demo
+[![Live Demo](https://img.shields.io/badge/Visit-Live%20App-green?style=for-the-badge)](https://ai-loanapproval.onrender.com)
 
-# Installation
+---
 
-1. Clone this repository:
+# 🔧 Setup Instructions
+
+## 📥 Installation
+
+### 1️⃣ Clone the repository
 ```bash
-git clone https://github.com/yourusername/loan-approval-ai
-cd loan-approval-a
+git clone https://github.com/yourusername/Loan-Approval-AI-1
+cd Loan-Approval-AI-1
 ```
-
-Install the required packages:
-
+### 2️⃣ Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
-Configure your environment, including any necessary API keys (Firebase Realtime Database URL, etc.).
+### 3️⃣ Create config.json
 
-Usage
-
-Run the Flask chat application:
+Create a file in the project root named config.json with the following structure:
+```bash
+{
+  "firebase_database_url": "",
+  "firebase_api_key": "",
+  "gemini_api_key": "",
+  "llm_model": "gemini-2.5-flash",
+  "llm_temperature": 0.7,
+  "gmail_user": "",
+  "gmail_app_password": "",
+  "gmail_from": ""
+}
+```
+### ▶️ Usage
+🧠 Run the Multi-Agent Chat System
 ```bash
 python app.py
 ```
-Run the Admin Panel (Add Customer):
-
+Runs at:
+```bash
+http://localhost:5000
+```
+### 📝 Run Customer Admin Panel (optional)
 ```bash
 python form_app.py
 ```
