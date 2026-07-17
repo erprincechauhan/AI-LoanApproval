@@ -93,8 +93,8 @@ Powered by **XHTML2PDF** & **ReportLab**.
 
 ### 1️⃣ Clone the repository
 ```bash
-git clone https://github.com/yourusername/Loan-Approval-AI-1
-cd Loan-Approval-AI-1
+git clone https://github.com/erprincechauhan/AI-LoanApproval
+cd AI-LoanApproval
 ```
 ### 2️⃣ Install dependencies
 ```bash
